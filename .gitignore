@@ -1,0 +1,21 @@
+# Godot 4 generated project data
+.godot/
+
+# Godot export/build output
+/android/
+/builds/
+/exports/
+/export/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings local to this machine
+.vscode/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp

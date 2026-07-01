@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://c767j3sutkers"]
+
+[ext_resource type="Script" uid="uid://emntr02evsjc" path="res://Map01/map01.gd" id="1_ql8hn"]
+[ext_resource type="Script" uid="uid://06odkuytpbyw" path="res://TerrainGenerator/EndlessTerrainGenerator.gd" id="2_dfq68"]
+[ext_resource type="Script" uid="uid://dagosltivdtfq" path="res://Map01/character_body_2d.gd" id="3_4w82r"]
+[ext_resource type="Texture2D" uid="uid://vrugdh2ndspt" path="res://icon.svg" id="4_ej0jt"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_al17c"]
+absorbent = true
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_hhcso"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hhcso"]
+radius = 24.0
+
+[node name="Map01" type="Node2D" unique_id=1051332198]
+script = ExtResource("1_ql8hn")
+
+[node name="WorldBoundryBot" type="StaticBody2D" parent="." unique_id=558354728]
+position = Vector2(0, 500)
+physics_material_override = SubResource("PhysicsMaterial_al17c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBoundryBot" unique_id=1200461765]
+shape = SubResource("WorldBoundaryShape2D_hhcso")
+
+[node name="TerrainGenerator" type="Node2D" parent="." unique_id=1508248996 node_paths=PackedStringArray("target")]
+script = ExtResource("2_dfq68")
+target = NodePath("../CharacterBody2D")
+samples_per_chunk = 16
+visible_chunks_ahead = 3
+height_amplitude = 200.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=530954148]
+script = ExtResource("3_4w82r")
+max_speed = 5000.0
+heavy_gravity_multiplier = 4.0
+heavy_color = Color(1.3262677, 0.7768926, 1.1157595, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1163697882]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("4_ej0jt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1209232483]
+shape = SubResource("CircleShape2D_hhcso")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1991865243]
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
